@@ -1,0 +1,13 @@
+/* Base tweaks for readability */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.table { font-size: 0.95rem; }
+@media (max-width: 768px) {
+  .table { font-size: 0.80rem; }
+}
+
+/* Ensure cards stretch equally via flex */
+.card { border-radius: 1rem; }
+
+/* Small helper spacing */
+.gap-2 > * { margin-right: .5rem; }
+.gap-2 > *:last-child { margin-right: 0; }

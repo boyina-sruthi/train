@@ -1,0 +1,18 @@
+<div class="card">
+  <h2>My Todos</h2>
+  <div style="display:flex; gap:.5rem; margin:.5rem 0;">
+    <input [(ngModel)]="newTitle" name="title" placeholder="What needs to be done?" />
+    <button (click)="add()">Add</button>
+    <button (click)="logout()">Logout</button>
+  </div>
+</div>
+
+<div *ngFor="let t of todos()" class="card todo-item">
+  <input type="checkbox" [checked]="t.completed" (change)="toggle(t)" />
+  <input [value]="t.title" (change)="edit(t, $any($event.target).value)" />
+  <div class="actions">
+    <button (click)="remove(t._id)">Delete</button>
+  </div>
+</div>
+
+<div *ngIf="todos().length === 0" class="card">No todos yet. Add one!</div>
